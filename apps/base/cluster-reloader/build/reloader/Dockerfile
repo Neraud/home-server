@@ -1,1 +1,1 @@
-FROM ghcr.io/stakater/reloader:v1.4.22
+FROM ghcr.io/stakater/reloader:v1.4.25
