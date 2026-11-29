@@ -3,18 +3,18 @@ watchers:
     type: docker_registry
     repo: ghcr.io
     image: miniflux/miniflux
-    tag: 2.3.3-distroless
+    tag: 2.3.5-distroless
     includes:
       - ^[0-9]+.[0-9]+.[0-9]+-distroless$
     excludes:
       - ^1\..*
       - ^2\.[0-2]\..*-distroless$
-      - ^2\.3\.[0-2]-distroless$
+      - ^2\.3\.[0-4]-distroless$
   - name: Miniflux PostgreSQL
     type: docker_registry
     repo: registry-1.docker.io
     image: library/postgres
-    tag: 15.19-alpine3.24
+    tag: 15.20-alpine3.24
     includes:
       - ^[0-9]+\.[0-9]+-alpine[0-9]+\.[0-9]+
       # TODO upgrade major version
@@ -25,7 +25,7 @@ watchers:
       - ^[0-9]\.
       - ^1[0-4]\.
       - ^15\.[0-9]\.
-      - ^15\.1[0-8]\.
+      - ^15\.1[0-9]\.
   - name: "Reminiflux Node"
     type: docker_registry
     repo: registry-1.docker.io

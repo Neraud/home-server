@@ -6,10 +6,10 @@ metadata:
   name: loki-namespace-only
   namespace: logging-loki
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
 spec:
   policyTypes:
     - Ingress
@@ -21,6 +21,8 @@ spec:
   ingress:
     - from:
         - podSelector: {}
+
+
 ---
 # Source: loki/templates/networkpolicy.yaml
 apiVersion: networking.k8s.io/v1
@@ -29,10 +31,10 @@ metadata:
   name: loki-egress-dns
   namespace: logging-loki
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
 spec:
   policyTypes:
     - Egress
@@ -48,6 +50,8 @@ spec:
           protocol: TCP
       to:
         - namespaceSelector: {}
+
+
 ---
 # Source: loki/templates/networkpolicy.yaml
 apiVersion: networking.k8s.io/v1
@@ -56,10 +60,10 @@ metadata:
   name: loki-ingress
   namespace: logging-loki
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
 spec:
   policyTypes:
     - Ingress
@@ -83,6 +87,8 @@ spec:
           podSelector:
             matchLabels:
               app.kubernetes.io/name: ingress-nginx
+
+
 ---
 # Source: loki/templates/networkpolicy.yaml
 apiVersion: networking.k8s.io/v1
@@ -91,10 +97,10 @@ metadata:
   name: loki-ingress-metrics
   namespace: logging-loki
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
 spec:
   policyTypes:
     - Ingress
@@ -115,6 +121,8 @@ spec:
               app.kubernetes.io/component: prometheus
               app.kubernetes.io/instance: k8s
               app.kubernetes.io/name: prometheus
+
+
 ---
 # Source: loki/templates/networkpolicy.yaml
 apiVersion: networking.k8s.io/v1
@@ -123,10 +131,10 @@ metadata:
   name: loki-egress-alertmanager
   namespace: logging-loki
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
 spec:
   policyTypes:
     - Egress
@@ -148,6 +156,7 @@ spec:
               app.kubernetes.io/component: alertmanager
               app.kubernetes.io/instance: k8s
               app.kubernetes.io/name: alertmanager
+
 ---
 # Source: loki/templates/loki-canary/serviceaccount.yaml
 apiVersion: v1
@@ -156,12 +165,13 @@ metadata:
   name: loki-canary
   namespace: logging-loki
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
     app.kubernetes.io/component: canary
 automountServiceAccountToken: true
+
 ---
 # Source: loki/templates/serviceaccount.yaml
 apiVersion: v1
@@ -170,11 +180,12 @@ metadata:
   name: loki
   namespace: logging-loki
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
 automountServiceAccountToken: true
+
 ---
 # Source: loki/templates/gateway/secret-gateway.yaml
 apiVersion: v1
@@ -183,15 +194,18 @@ metadata:
   name: loki-gateway
   namespace: logging-loki
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
     app.kubernetes.io/component: gateway
 stringData:
   .htpasswd: |
-    self-monitoring:$2a$10$nFSPQUhxNhx..J4Rr584BuqHPEv.L72oc8hI809ZpiodHfveDab5O
-    loki:$2a$10$R8XYmBIcH4.5CRpmnnh1..ZPMaK4EMrXnHyEzsFC0JIjEBIFSyIRG
+    self-monitoring:$2a$10$o9FjiIoV/a1x1P7Z/b0yRufoLcjDqEHPTz6usUkOnY9fOyXrOYCFC
+    loki:$2a$10$Ll6AWu15OCkz15ZFx0GzkOkS2nOoNcT786Z6n.bvG.hpY3n784z3.
+    
+    
+
 ---
 # Source: loki/templates/gateway/configmap-gateway.yaml
 apiVersion: v1
@@ -200,10 +214,10 @@ metadata:
   name: loki-gateway
   namespace: logging-loki
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
     app.kubernetes.io/component: gateway
 data:
   nginx.conf: |
@@ -406,6 +420,7 @@ data:
         }
       }
     }
+
 ---
 # Source: loki/templates/runtime-configmap.yaml
 apiVersion: v1
@@ -414,13 +429,14 @@ metadata:
   name: loki-runtime
   namespace: logging-loki
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
 data:
   runtime-config.yaml: |
     {}
+
 ---
 # Source: loki/templates/role.yaml
 apiVersion: rbac.authorization.k8s.io/v1
@@ -429,14 +445,15 @@ metadata:
   name: loki
   namespace: logging-loki
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
 rules:
   - apiGroups: [""] # "" indicates the core API group
     resources: ["configmaps", "secrets"]
     verbs: ["get", "watch", "list"]
+
 ---
 # Source: loki/templates/rolebinding.yaml
 apiVersion: rbac.authorization.k8s.io/v1
@@ -445,10 +462,10 @@ metadata:
   name: loki
   namespace: logging-loki
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
@@ -457,6 +474,7 @@ subjects:
   - kind: ServiceAccount
     name: loki
     namespace: logging-loki
+
 ---
 # Source: loki/templates/backend/query-scheduler-discovery.yaml
 apiVersion: v1
@@ -487,6 +505,7 @@ spec:
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
     app.kubernetes.io/component: backend
+
 ---
 # Source: loki/templates/backend/service-backend-headless.yaml
 apiVersion: v1
@@ -518,6 +537,7 @@ spec:
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
     app.kubernetes.io/component: backend
+
 ---
 # Source: loki/templates/backend/service-backend.yaml
 apiVersion: v1
@@ -526,10 +546,10 @@ metadata:
   name: loki-backend
   namespace: logging-loki
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
     app.kubernetes.io/component: backend
   annotations:
 spec:
@@ -547,6 +567,7 @@ spec:
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
     app.kubernetes.io/component: backend
+
 ---
 # Source: loki/templates/chunks-cache/service-chunks-cache-headless.yaml
 apiVersion: v1
@@ -554,10 +575,10 @@ kind: Service
 metadata:
   name: loki-chunks-cache
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
     app.kubernetes.io/component: "memcached-chunks-cache"
   annotations:
     {}
@@ -577,6 +598,7 @@ spec:
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
     app.kubernetes.io/component: "memcached-chunks-cache"
+
 ---
 # Source: loki/templates/gateway/service-gateway.yaml
 apiVersion: v1
@@ -585,10 +607,10 @@ metadata:
   name: loki-gateway
   namespace: logging-loki
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
     app.kubernetes.io/component: gateway
     prometheus.io/service-monitor: "false"
   annotations:
@@ -603,6 +625,7 @@ spec:
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
     app.kubernetes.io/component: gateway
+
 ---
 # Source: loki/templates/loki-canary/service.yaml
 apiVersion: v1
@@ -611,10 +634,10 @@ metadata:
   name: loki-canary
   namespace: logging-loki
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
     app.kubernetes.io/component: canary
   annotations:
 spec:
@@ -659,6 +682,7 @@ spec:
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
     app.kubernetes.io/component: read
+
 ---
 # Source: loki/templates/read/service-read.yaml
 apiVersion: v1
@@ -667,10 +691,10 @@ metadata:
   name: loki-read
   namespace: logging-loki
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
     app.kubernetes.io/component: read
   annotations:
 spec:
@@ -688,6 +712,7 @@ spec:
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
     app.kubernetes.io/component: read
+
 ---
 # Source: loki/templates/results-cache/service-results-cache-headless.yaml
 apiVersion: v1
@@ -695,10 +720,10 @@ kind: Service
 metadata:
   name: loki-results-cache
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
     app.kubernetes.io/component: "memcached-results-cache"
   annotations:
     {}
@@ -718,6 +743,7 @@ spec:
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
     app.kubernetes.io/component: "memcached-results-cache"
+
 ---
 # Source: loki/templates/service-memberlist.yaml
 apiVersion: v1
@@ -726,10 +752,10 @@ metadata:
   name: loki-memberlist
   namespace: logging-loki
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
   annotations:
 spec:
   type: ClusterIP
@@ -743,6 +769,7 @@ spec:
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
     app.kubernetes.io/part-of: memberlist
+
 ---
 # Source: loki/templates/write/service-write-headless.yaml
 apiVersion: v1
@@ -774,6 +801,7 @@ spec:
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
     app.kubernetes.io/component: write
+
 ---
 # Source: loki/templates/write/service-write.yaml
 apiVersion: v1
@@ -782,10 +810,10 @@ metadata:
   name: loki-write
   namespace: logging-loki
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
     app.kubernetes.io/component: write
   annotations:
 spec:
@@ -803,6 +831,7 @@ spec:
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
     app.kubernetes.io/component: write
+
 ---
 # Source: loki/templates/loki-canary/daemonset.yaml
 apiVersion: apps/v1
@@ -811,10 +840,10 @@ metadata:
   name: loki-canary
   namespace: logging-loki
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
     app.kubernetes.io/component: canary
 spec:
   selector:
@@ -843,7 +872,7 @@ spec:
         runAsUser: 10001
       containers:
         - name: loki-canary
-          image: registry.lan/loki-canary:3.6.7
+          image: registry.lan/loki-canary:3.6.20
           imagePullPolicy: IfNotPresent
           args:
             - -addr=loki-gateway.logging-loki.svc.cluster.local.:80
@@ -885,6 +914,7 @@ spec:
       nodeSelector:
         capability/general-purpose: "yes"
       volumes:
+
 ---
 # Source: loki/templates/gateway/deployment-gateway-nginx.yaml
 apiVersion: apps/v1
@@ -893,10 +923,10 @@ metadata:
   name: loki-gateway
   namespace: logging-loki
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
     app.kubernetes.io/component: gateway
 spec:
   replicas: 1
@@ -981,6 +1011,7 @@ spec:
           emptyDir: {}
         - name: docker-entrypoint-d-override
           emptyDir: {}
+
 ---
 # Source: loki/templates/read/deployment-read.yaml
 apiVersion: apps/v1
@@ -990,10 +1021,10 @@ metadata:
   namespace: logging-loki
   labels:
     app.kubernetes.io/part-of: memberlist
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
     app.kubernetes.io/component: read
 spec:
   replicas: 1
@@ -1029,7 +1060,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
         - name: loki
-          image: registry.lan/loki:3.6.7
+          image: registry.lan/loki:3.6.11
           imagePullPolicy: IfNotPresent
           args:
             - -config.file=/etc/loki/config/config.yaml
@@ -1100,6 +1131,7 @@ spec:
         - name: runtime-config
           configMap:
             name: loki-runtime
+
 ---
 # Source: loki/templates/backend/statefulset-backend.yaml
 apiVersion: apps/v1
@@ -1108,10 +1140,10 @@ metadata:
   name: loki-backend
   namespace: logging-loki
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
     app.kubernetes.io/component: backend
     app.kubernetes.io/part-of: memberlist
 spec:
@@ -1137,10 +1169,10 @@ spec:
         checksum/config: 12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126
         kubectl.kubernetes.io/default-container: "loki"
       labels:
-        helm.sh/chart: loki-7.0.0
+        helm.sh/chart: loki-7.7.0
         app.kubernetes.io/name: loki
         app.kubernetes.io/instance: loki
-        app.kubernetes.io/version: "3.6.7"
+        app.kubernetes.io/version: "3.6.11"
         app.kubernetes.io/component: backend
         app.kubernetes.io/part-of: memberlist
     spec:
@@ -1156,7 +1188,7 @@ spec:
       terminationGracePeriodSeconds: 300
       containers:
         - name: loki
-          image: registry.lan/loki:3.6.7
+          image: registry.lan/loki:3.6.11
           imagePullPolicy: IfNotPresent
           args:
             - -config.file=/etc/loki/config/config.yaml
@@ -1271,6 +1303,7 @@ spec:
         resources:
           requests:
             storage: "10Gi"
+
 ---
 # Source: loki/templates/chunks-cache/statefulset-chunks-cache.yaml
 apiVersion: apps/v1
@@ -1278,10 +1311,10 @@ kind: StatefulSet
 metadata:
   name: loki-chunks-cache
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
     app.kubernetes.io/component: "memcached-chunks-cache"
     name: "memcached-chunks-cache"
   annotations:
@@ -1405,6 +1438,7 @@ spec:
             initialDelaySeconds: 30
             periodSeconds: 10
             timeoutSeconds: 5
+
 ---
 # Source: loki/templates/results-cache/statefulset-results-cache.yaml
 apiVersion: apps/v1
@@ -1412,10 +1446,10 @@ kind: StatefulSet
 metadata:
   name: loki-results-cache
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
     app.kubernetes.io/component: "memcached-results-cache"
     name: "memcached-results-cache"
   annotations:
@@ -1539,6 +1573,7 @@ spec:
             initialDelaySeconds: 30
             periodSeconds: 10
             timeoutSeconds: 5
+
 ---
 # Source: loki/templates/write/statefulset-write.yaml
 apiVersion: apps/v1
@@ -1547,10 +1582,10 @@ metadata:
   name: loki-write
   namespace: logging-loki
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
     app.kubernetes.io/component: write
     app.kubernetes.io/part-of: memberlist
 spec:
@@ -1571,10 +1606,10 @@ spec:
       annotations:
         checksum/config: 12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126
       labels:
-        helm.sh/chart: loki-7.0.0
+        helm.sh/chart: loki-7.7.0
         app.kubernetes.io/name: loki
         app.kubernetes.io/instance: loki
-        app.kubernetes.io/version: "3.6.7"
+        app.kubernetes.io/version: "3.6.11"
         app.kubernetes.io/component: write
         app.kubernetes.io/part-of: memberlist
     spec:
@@ -1591,7 +1626,7 @@ spec:
       terminationGracePeriodSeconds: 300
       containers:
         - name: loki
-          image: registry.lan/loki:3.6.7
+          image: registry.lan/loki:3.6.11
           imagePullPolicy: IfNotPresent
           args:
             - -config.file=/etc/loki/config/config.yaml
@@ -1666,6 +1701,7 @@ spec:
         resources:
           requests:
             storage: "10Gi"
+
 ---
 # Source: loki/templates/gateway/ingress-gateway.yaml
 apiVersion: networking.k8s.io/v1
@@ -1674,10 +1710,10 @@ metadata:
   name: loki-gateway
   namespace: logging-loki
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
     app.kubernetes.io/component: gateway
   annotations:
     gethomepage.dev/description: Loki is a horizontally scalable, highly available, multi-tenant
@@ -1703,16 +1739,17 @@ spec:
                 name: loki-gateway
                 port:
                   number: 80
+
 ---
 # Source: loki/templates/monitoring/loki-alerts.yaml
 apiVersion: monitoring.coreos.com/v1
 kind: PrometheusRule
 metadata:
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
   name: loki-loki-alerts
   namespace: logging-loki
 spec:
@@ -1753,7 +1790,7 @@ spec:
             message: |
               {{ $labels.cluster }} {{ $labels.namespace }} has had {{ printf "%.0f" $value }} compactors running for more than 5m. Only one compactor should run at a time.
           expr: |
-            sum(loki_boltdb_shipper_compactor_running) by (cluster, namespace) > 1
+            sum(loki_tsdb_shipper_compactor_running) by (cluster, namespace) > 1
           for: 5m
           labels:
             severity: warning
@@ -1768,16 +1805,17 @@ spec:
           for: 15m
           labels:
             severity: warning
+
 ---
 # Source: loki/templates/monitoring/loki-rules.yaml
 apiVersion: monitoring.coreos.com/v1
 kind: PrometheusRule
 metadata:
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
   name: loki-loki-rules
   namespace: logging-loki
 spec:
@@ -1865,7 +1903,8 @@ spec:
         - expr: sum(rate(loki_request_duration_seconds_count[1m])) by (namespace, job, route)
           labels:
             cluster: loki
-          record: namespace_job_route:loki_request_duration_seconds_count:sum_rate
+          record: namespace_job_route:loki_request_duration_seconds_count:sum_rate    
+
 ---
 # Source: loki/templates/monitoring/servicemonitor.yaml
 apiVersion: monitoring.coreos.com/v1
@@ -1874,10 +1913,10 @@ metadata:
   name: loki
   namespace: logging-loki
   labels:
-    helm.sh/chart: loki-7.0.0
+    helm.sh/chart: loki-7.7.0
     app.kubernetes.io/name: loki
     app.kubernetes.io/instance: loki
-    app.kubernetes.io/version: "3.6.7"
+    app.kubernetes.io/version: "3.6.11"
 spec:
   selector:
     matchLabels:

@@ -1,4 +1,4 @@
-FROM ghcr.io/esphome/esphome:2026.9.1
+FROM ghcr.io/esphome/esphome:2026.11.1
 
 RUN echo "Create esp user" && \
     groupadd -g 1000 esp && \

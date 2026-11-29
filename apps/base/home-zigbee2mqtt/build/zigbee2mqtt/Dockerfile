@@ -1,1 +1,1 @@
-FROM ghcr.io/koenkk/zigbee2mqtt:2.14.2
+FROM ghcr.io/koenkk/zigbee2mqtt:2.14.3

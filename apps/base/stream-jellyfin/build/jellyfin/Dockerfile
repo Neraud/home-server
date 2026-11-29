@@ -1,4 +1,4 @@
-FROM ghcr.io/jellyfin/jellyfin:12.1
+FROM ghcr.io/jellyfin/jellyfin:12.4
 
 RUN echo "Create jellyfin user" && \
     groupadd -g 1000 jellyfin && \

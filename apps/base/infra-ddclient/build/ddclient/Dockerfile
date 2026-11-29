@@ -1,4 +1,4 @@
-FROM docker.io/library/alpine:3.24.2
+FROM docker.io/library/alpine:3.24.4
 
 ENV DDCLIENT_CONFIG_PATH=/tmp/ddclient.conf
 ENV DDCLIENT_CONF_DAEMON=1800

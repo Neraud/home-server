@@ -10,7 +10,17 @@ resources:
 - multus-daemonset-thick.yaml
 - k8s-bridge.yaml
 
+configMapGenerator:
+- name: multus-daemon-config
+  namespace: kube-system
+  behavior: merge
+  files:
+  - config/daemon-config.json
+
+patches:
+- path: patches/kube-multus_daemonSet-resources.yaml
+
 images:
  - name: ghcr.io/k8snetworkplumbingwg/multus-cni:snapshot-thick
    newName: ghcr.io/k8snetworkplumbingwg/multus-cni
-   newTag: v4.3.1-thick
+   newTag: v4.3.2-thick
