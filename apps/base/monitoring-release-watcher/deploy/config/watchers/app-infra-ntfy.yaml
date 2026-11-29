@@ -2,7 +2,7 @@ watchers:
   - type: docker_registry
     repo: registry-1.docker.io
     image: binwiederhier/ntfy
-    tag: v2.28.0-amd64
+    tag: v2.38.3-amd64
     includes:
       - v[0-9]+\.[0-9]+\.[0-9]+-amd64
     excludes:
