@@ -53,7 +53,7 @@ spec:
               - ALL
       containers:
       - name: agent
-        image: "registry.lan/crowdsec:v1.8.1-debian"
+        image: "registry.lan/crowdsec:v1.8.2-debian"
         imagePullPolicy: IfNotPresent
         envFrom:
         - configMapRef:
