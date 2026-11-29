@@ -1,1 +1,1 @@
-FROM docker.io/zwavejs/zwave-js-ui:11.24.2
+FROM docker.io/zwavejs/zwave-js-ui:11.27.0
