@@ -2,18 +2,18 @@ watchers:
   - type: docker_registry
     repo: ghcr.io
     image: 0xerr0r/blocky
-    tag: v0.35.0
+    tag: v0.37.0
     includes:
       - "v[0-9]+\\.[0-9]+"
     excludes:
       - v0\.[0-9]$
       - v0\.[1-2][0-9]$
-      - v0\.3[0-4]$
+      - v0\.3[0-6]$
   - name: Blocky PostgreSQL
     type: docker_registry
     repo: registry-1.docker.io
     image: library/postgres
-    tag: 15.19-alpine3.24
+    tag: 15.20-alpine3.24
     includes:
       - ^[0-9]+\.[0-9]+-alpine[0-9]+\.[0-9]+
       # TODO upgrade major version
@@ -24,12 +24,12 @@ watchers:
       - ^[0-9]\.
       - ^1[0-4]\.
       - ^15\.[0-9]\.
-      - ^15\.1[0-8]\.
+      - ^15\.1[0-9]\.
   - name: "Blocky Redis"
     type: docker_registry
     repo: registry-1.docker.io
     image: library/redis
-    tag: 8.10.2-alpine3.23
+    tag: 8.12.0-alpine3.23
     includes:
       - ^[0-9]+\.[0-9]+\.[0-9]+.*alpine[0-9]+\.[0-9][0-9]
     excludes:
@@ -37,4 +37,4 @@ watchers:
       - .*alpine3\.2[0-2]
       - ^[0-7]\.
       - ^8\.[0-9]\.
-      - ^8\.10\.[0-1]
+      - ^8\.1[0-1]\.
