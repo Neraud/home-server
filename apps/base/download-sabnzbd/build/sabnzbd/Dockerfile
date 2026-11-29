@@ -1,4 +1,4 @@
-FROM docker.io/library/python:3.14.8-slim-trixie AS builder
+FROM docker.io/library/python:3.15.2-slim-trixie AS builder
 
 # Install build requirements
 RUN apt-get update && \
@@ -19,7 +19,7 @@ RUN mkdir -p /opt/sabnzbd && \
 
 
 
-FROM docker.io/library/python:3.14.8-slim-trixie
+FROM docker.io/library/python:3.15.2-slim-trixie
 
 # Install requirements
 # non-free is needed for unrar
