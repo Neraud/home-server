@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  labels:
+    app.kubernetes.io/name: nut-exporter
+    app.kubernetes.io/component: nut-exporter
+  name: nut-exporter
+spec:
+  endpoints:
+  - interval: 30s
+    port: metrics
+    path: /ups_metrics
+  namespaceSelector:
+    matchNames:
+    - monitoring-nut-exporter
+  selector:
+    matchLabels:
+      prometheus-target: nut-exporter

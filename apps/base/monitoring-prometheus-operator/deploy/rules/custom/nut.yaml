@@ -1,0 +1,36 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: nut
+  labels:
+    prometheus: k8s
+    role: alert-rules
+spec:
+  groups:
+  - name: nut
+    rules:
+      - alert: NutUpsBatteryChargeWarning
+        annotations:
+          message: UPS battery is low ({{ $value }}%).
+        expr: network_ups_tools_battery_charge < 50
+        labels:
+          severity: warning
+      - alert: NutUpsBatteryChargeCritical
+        annotations:
+          message: UPS battery is very low ({{ $value }}%).
+        expr: network_ups_tools_battery_charge < 25
+        labels:
+          severity: critical
+      - alert: NutUpsRunningOnBatteryWarning
+        annotations:
+          message: UPS has been running on battery.
+        expr: network_ups_tools_ups_status{flag="OL"} == 0
+        labels:
+          severity: warning
+      - alert: NutUpsRunningOnBatteryCritical
+        annotations:
+          message: UPS has been running on battery for more than 3m.
+        expr: network_ups_tools_ups_status{flag="OL"} == 0
+        for: 3m
+        labels:
+          severity: critical
