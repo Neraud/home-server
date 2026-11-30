@@ -1,0 +1,69 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nut-exporter
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: nut-exporter
+      app.kubernetes.io/component: nut-exporter
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: nut-exporter
+        app.kubernetes.io/component: nut-exporter
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000 # random UID
+        fsGroup: 1000
+        fsGroupChangePolicy: "OnRootMismatch"
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: nut-exporter
+        image: "registry.lan/nut_exporter:3.2.5"
+        imagePullPolicy: IfNotPresent
+        envFrom:
+          - configMapRef:
+              name: nut-exporter-env
+          - secretRef:
+              name: nut-exporter-env
+        ports:
+        - containerPort: 9199
+          name: metrics
+        securityContext:
+          readOnlyRootFilesystem: true
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+        readinessProbe:
+          httpGet:
+            scheme: HTTP
+            path: /
+            port: metrics
+          initialDelaySeconds: 3
+          periodSeconds: 5
+        resources:
+          requests:
+            cpu: 35m
+            memory: 32Mi
+          limits:
+            cpu: 75m
+            memory: 32Mi
+        volumeMounts:
+        - name: cluster-config
+          mountPath: /etc/localtime
+          subPath: localtime
+          readOnly: true
+      volumes:
+      - name: cluster-config
+        configMap:
+          name: cluster-config
+      imagePullSecrets:
+      - name: docker-config
+      nodeSelector:
+        capability/general-purpose: 'yes'

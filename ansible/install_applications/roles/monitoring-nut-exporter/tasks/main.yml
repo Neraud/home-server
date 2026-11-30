@@ -1,0 +1,6 @@
+---
+
+- name: Build and deploy monitoring-nut-exporter
+  ansible.builtin.import_tasks: ../../app_base/tasks/build-and-deploy.yml
+  vars:
+    app_name: monitoring-nut-exporter

@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nut-exporter
+  labels:
+    prometheus-target: nut-exporter
+spec:
+  ports:
+    - port: 9199
+      name: metrics
+      targetPort: metrics
+  selector:
+    app.kubernetes.io/name: nut-exporter
+    app.kubernetes.io/component: nut-exporter

@@ -1,0 +1,29 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: monitoring-nut-exporter
+
+labels:
+  - includeSelectors: false
+    pairs:
+      app.kubernetes.io/name: nut-exporter
+      app.kubernetes.io/component: nut-exporter
+      app.kubernetes.io/version: 3.2.5
+
+generatorOptions:
+  disableNameSuffixHash: true
+
+configMapGenerator:
+- name: nut-exporter-env
+  env: config/nut-exporter.env
+
+secretGenerator:
+- name: nut-exporter-env
+  env: secret/nut-exporter.env
+
+resources:
+  - namespace.yaml
+  - ../../_common/deploy
+  - networkPolicy.yaml
+  - service.yaml
+  - deployment.yaml
