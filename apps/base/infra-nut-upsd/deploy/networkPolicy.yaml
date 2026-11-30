@@ -1,0 +1,26 @@
+kind: NetworkPolicy
+apiVersion: networking.k8s.io/v1
+metadata:
+  name: allow-to-nut-upsd
+spec:
+  policyTypes: [Ingress]
+
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: nut-upsd
+      app.kubernetes.io/component: nut-upsd
+
+  ingress:
+    # Allow nut from the nut exporter
+    - ports:
+        - port: nut
+      from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring-nut-exporter
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: nut-exporter
+    # Allow nut from everywhere
+    - ports:
+        - port: nut

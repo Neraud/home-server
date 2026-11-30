@@ -1,0 +1,29 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: infra-nut-upsd
+
+labels:
+  - includeSelectors: false
+    pairs:
+      app.kubernetes.io/name: nut-upsd
+      app.kubernetes.io/component: nut-upsd
+      app.kubernetes.io/version: 2.8.5
+
+generatorOptions:
+  disableNameSuffixHash: true
+
+configMapGenerator:
+- name: nut-upsd-env
+  env: config/nut-upsd.env
+
+secretGenerator:
+- name: nut-upsd-env
+  env: secret/nut-upsd.env
+
+resources:
+  - namespace.yaml
+  - ../../_common/deploy
+  - networkPolicy.yaml
+  - service.yaml
+  - deployment.yaml

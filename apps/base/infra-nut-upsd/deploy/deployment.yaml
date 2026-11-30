@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nut-upsd
+  annotations:
+    reloader.stakater.com/auto: "true"
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: nut-upsd
+      app.kubernetes.io/component: nut-upsd
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: nut-upsd
+        app.kubernetes.io/component: nut-upsd
+    spec:
+      containers:
+        - name: nut-upsd
+          image: "registry.lan/nut-upsd:2.8.5-r1"
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: nut-upsd-env
+            - secretRef:
+                name: nut-upsd-env
+          ports:
+            - containerPort: 3493
+              name: nut
+          securityContext:
+            privileged: true
+          livenessProbe:
+            exec:
+              command:
+              - /bin/sh
+              - -c
+              - 'upsc ${NAME}@localhost:3493 2>&1|grep -q stale && exit 1 || true'
+          resources:
+            requests:
+              cpu: 35m
+              memory: 32Mi
+            limits:
+              cpu: 75m
+              memory: 32Mi
+          volumeMounts:
+           - name: usb
+             mountPath: /dev/ttyUSB0
+      volumes:
+        - name: usb
+          hostPath:
+            path: /dev/ttyUSB-UPSName
+      nodeSelector:
+        capability/ups: "yes"
+      tolerations:
+      - key: "specific-worker-type"
+        operator: "Equal"
+        value: "home-only"
+        effect: "NoSchedule"
