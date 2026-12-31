@@ -1,4 +1,4 @@
-FROM docker.io/lemonldapng/lemonldap-ng:2.23.4
+FROM docker.io/lemonldapng/lemonldap-ng:2.24.0
 
 # Copy plugins
 COPY LoginFailedHeaderPlugin.pm /usr/share/perl5/Lemonldap/NG/Portal/
