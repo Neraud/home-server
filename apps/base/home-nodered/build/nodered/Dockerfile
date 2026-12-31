@@ -1,4 +1,4 @@
-FROM docker.io/nodered/node-red:5.0.10-24-minimal
+FROM docker.io/nodered/node-red:5.0.12-24-minimal
 
 # Authentication
 RUN npm install ldapauth-fork@6.1.0
