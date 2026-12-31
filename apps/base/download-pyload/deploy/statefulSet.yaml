@@ -24,7 +24,7 @@ spec:
           type: RuntimeDefault
       initContainers:
       - name: create-folders
-        image: "registry.lan/pyload-ng:0.5.0b3.dev102-3.15.2-slim-trixie"
+        image: "registry.lan/pyload-ng:0.5.0b3.dev102-3.15.3-slim-trixie"
         imagePullPolicy: IfNotPresent
         command:
           - "sh"
@@ -42,7 +42,7 @@ spec:
           mountPath: /pyload-config
       containers:
       - name: pyload
-        image: "registry.lan/pyload-ng:0.5.0b3.dev102-3.15.2-slim-trixie"
+        image: "registry.lan/pyload-ng:0.5.0b3.dev102-3.15.3-slim-trixie"
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8000
@@ -64,6 +64,9 @@ spec:
         - secretRef:
             name: pyload-env
         env:
+          # Without TZ, it fails to start with: ValueError: Invalid TZif file: unexpected end of file
+          - name: TZ
+            value: Europe/Paris
           - name: PYLOAD_CONF_general_storage_folder
             value: /downloads
           - name: PYLOAD_CONF_log_filelog
