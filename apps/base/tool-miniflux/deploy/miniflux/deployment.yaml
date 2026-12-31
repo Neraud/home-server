@@ -50,7 +50,7 @@ spec:
               - ALL
       containers:
       - name: miniflux
-        image: "registry.lan/miniflux:2.3.5-distroless"
+        image: "registry.lan/miniflux:2.3.7-distroless"
         imagePullPolicy: IfNotPresent
         envFrom:
         - configMapRef:

@@ -1,1 +1,1 @@
-FROM docker.io/grafana/loki-canary:3.6.20
+FROM docker.io/grafana/loki-canary:3.6.21

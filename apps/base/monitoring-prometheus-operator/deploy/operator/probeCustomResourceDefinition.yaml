@@ -2,8 +2,8 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.21.0
-    operator.prometheus.io/version: 0.92.1
+    controller-gen.kubebuilder.io/version: v0.23.0
+    operator.prometheus.io/version: 0.96.0
   name: probes.monitoring.coreos.com
 spec:
   group: monitoring.coreos.com
@@ -182,6 +182,14 @@ spec:
               enableHttp2:
                 description: enableHttp2 can be used to disable HTTP2.
                 type: boolean
+              extraScrapeMetrics:
+                description: |-
+                  extraScrapeMetrics defines whether to store additional time series for each scrape:
+                  `scrape_timeout_seconds`, `scrape_sample_limit` and `scrape_body_size_bytes`.
+                  These metrics help monitor how close targets are to their configured limits.
+
+                  It requires Prometheus >= v3.10.0.
+                type: boolean
               fallbackScrapeProtocol:
                 description: |-
                   fallbackScrapeProtocol defines the protocol to use if a scrape returns blank, unparseable, or otherwise invalid Content-Type.
@@ -191,6 +199,8 @@ spec:
                 - PrometheusProto
                 - OpenMetricsText0.0.1
                 - OpenMetricsText1.0.0
+                - OpenMetricsText2.0.0
+                - OpenMetricsText2.0.0-rc
                 - PrometheusText0.0.4
                 - PrometheusText1.0.0
                 type: string
@@ -365,7 +375,9 @@ spec:
                         description: configMap defines the ConfigMap containing data to use for the targets.
                         properties:
                           key:
-                            description: The key to select.
+                            description: |-
+                              The key to select from the ConfigMap's Data field.
+                              Keys in the BinaryData field are not currently propagated to container env vars.
                             type: string
                           name:
                             default: ""
@@ -504,7 +516,9 @@ spec:
                             description: configMap defines the ConfigMap containing data to use for the targets.
                             properties:
                               key:
-                                description: The key to select.
+                                description: |-
+                                  The key to select from the ConfigMap's Data field.
+                                  Keys in the BinaryData field are not currently propagated to container env vars.
                                 type: string
                               name:
                                 default: ""
@@ -552,7 +566,9 @@ spec:
                             description: configMap defines the ConfigMap containing data to use for the targets.
                             properties:
                               key:
-                                description: The key to select.
+                                description: |-
+                                  The key to select from the ConfigMap's Data field.
+                                  Keys in the BinaryData field are not currently propagated to container env vars.
                                 type: string
                               name:
                                 default: ""
@@ -796,13 +812,17 @@ spec:
                     Supported values are:
                     * `OpenMetricsText0.0.1`
                     * `OpenMetricsText1.0.0`
+                    * `OpenMetricsText2.0.0` (requires Prometheus >= v3.15.0)
+                    * `OpenMetricsText2.0.0-rc` (requires Prometheus >= v3.17.0)
                     * `PrometheusProto`
                     * `PrometheusText0.0.4`
-                    * `PrometheusText1.0.0`
+                    * `PrometheusText1.0.0` (requires Prometheus >= v3.0.0)
                   enum:
                   - PrometheusProto
                   - OpenMetricsText0.0.1
                   - OpenMetricsText1.0.0
+                  - OpenMetricsText2.0.0
+                  - OpenMetricsText2.0.0-rc
                   - PrometheusText0.0.4
                   - PrometheusText1.0.0
                   type: string
@@ -1099,7 +1119,9 @@ spec:
                         description: configMap defines the ConfigMap containing data to use for the targets.
                         properties:
                           key:
-                            description: The key to select.
+                            description: |-
+                              The key to select from the ConfigMap's Data field.
+                              Keys in the BinaryData field are not currently propagated to container env vars.
                             type: string
                           name:
                             default: ""
@@ -1147,7 +1169,9 @@ spec:
                         description: configMap defines the ConfigMap containing data to use for the targets.
                         properties:
                           key:
-                            description: The key to select.
+                            description: |-
+                              The key to select from the ConfigMap's Data field.
+                              Keys in the BinaryData field are not currently propagated to container env vars.
                             type: string
                           name:
                             default: ""

@@ -56,7 +56,7 @@
                 "y": 0
             },
             "id": 1,
-            "interval": "1m",
+            "interval": "$interval",
             "options": {
                 "legend": {
                     "asTable": true,
@@ -71,7 +71,7 @@
                     "mode": "single"
                 }
             },
-            "pluginVersion": "v11.4.0",
+            "pluginVersion": "v13.0.0",
             "targets": [
                 {
                     "datasource": {
@@ -115,7 +115,7 @@
                 "y": 8
             },
             "id": 2,
-            "interval": "1m",
+            "interval": "$interval",
             "options": {
                 "legend": {
                     "asTable": true,
@@ -130,7 +130,7 @@
                     "mode": "single"
                 }
             },
-            "pluginVersion": "v11.4.0",
+            "pluginVersion": "v13.0.0",
             "targets": [
                 {
                     "datasource": {
@@ -182,7 +182,7 @@
                 "y": 16
             },
             "id": 3,
-            "interval": "1m",
+            "interval": "$interval",
             "options": {
                 "legend": {
                     "asTable": true,
@@ -197,7 +197,7 @@
                     "mode": "single"
                 }
             },
-            "pluginVersion": "v11.4.0",
+            "pluginVersion": "v13.0.0",
             "targets": [
                 {
                     "datasource": {
@@ -249,7 +249,7 @@
                 "y": 24
             },
             "id": 4,
-            "interval": "1m",
+            "interval": "$interval",
             "options": {
                 "legend": {
                     "asTable": true,
@@ -264,7 +264,7 @@
                     "mode": "single"
                 }
             },
-            "pluginVersion": "v11.4.0",
+            "pluginVersion": "v13.0.0",
             "targets": [
                 {
                     "datasource": {
@@ -300,7 +300,7 @@
                 "y": 32
             },
             "id": 5,
-            "interval": "1m",
+            "interval": "$interval",
             "options": {
                 "legend": {
                     "asTable": true,
@@ -315,7 +315,7 @@
                     "mode": "single"
                 }
             },
-            "pluginVersion": "v11.4.0",
+            "pluginVersion": "v13.0.0",
             "targets": [
                 {
                     "datasource": {
@@ -327,6 +327,81 @@
                 }
             ],
             "title": "Memory Utilization per Node",
+            "type": "timeseries"
+        },
+        {
+            "datasource": {
+                "type": "datasource",
+                "uid": "-- Mixed --"
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "custom": {
+                        "fillOpacity": 10,
+                        "showPoints": "never",
+                        "spanNulls": true
+                    },
+                    "unit": "ops"
+                }
+            },
+            "gridPos": {
+                "h": 8,
+                "w": 24,
+                "x": 0,
+                "y": 40
+            },
+            "id": 6,
+            "interval": "$interval",
+            "options": {
+                "legend": {
+                    "asTable": true,
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "displayMode": "table",
+                    "placement": "right",
+                    "showLegend": true
+                },
+                "tooltip": {
+                    "mode": "single"
+                }
+            },
+            "pluginVersion": "v13.0.0",
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "${datasource}"
+                    },
+                    "expr": "sum by (node) (rate(node_vmstat_compact_stall{cluster=\"$cluster\", job=\"node-exporter\"}[$__rate_interval]))",
+                    "legendFormat": "stall: {{node}}"
+                },
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "${datasource}"
+                    },
+                    "expr": "sum by (node) (rate(node_vmstat_compact_fail{cluster=\"$cluster\", job=\"node-exporter\"}[$__rate_interval]))",
+                    "legendFormat": "fail: {{node}}"
+                },
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "${datasource}"
+                    },
+                    "expr": "sum by (node) (rate(node_vmstat_compact_success{cluster=\"$cluster\", job=\"node-exporter\"}[$__rate_interval]))",
+                    "legendFormat": "success: {{node}}"
+                },
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "${datasource}"
+                    },
+                    "expr": "sum by (node) (rate(node_vmstat_compact_daemon_wake{cluster=\"$cluster\", job=\"node-exporter\"}[$__rate_interval]))",
+                    "legendFormat": "kcompactd wake: {{node}}"
+                }
+            ],
+            "title": "Memory Compaction Re-pack Rate per Node",
             "type": "timeseries"
         }
     ],
@@ -363,6 +438,72 @@
                 "refresh": 2,
                 "sort": 1,
                 "type": "query"
+            },
+            {
+                "auto": true,
+                "auto_count": 300,
+                "auto_min": "15s",
+                "current": {
+                    "selected": false,
+                    "text": "auto",
+                    "value": "$__auto_interval_interval"
+                },
+                "label": "interval",
+                "name": "interval",
+                "options": [
+                    {
+                        "selected": true,
+                        "text": "auto",
+                        "value": "$__auto_interval_interval"
+                    },
+                    {
+                        "selected": false,
+                        "text": "15s",
+                        "value": "15s"
+                    },
+                    {
+                        "selected": false,
+                        "text": "30s",
+                        "value": "30s"
+                    },
+                    {
+                        "selected": false,
+                        "text": "1m",
+                        "value": "1m"
+                    },
+                    {
+                        "selected": false,
+                        "text": "5m",
+                        "value": "5m"
+                    },
+                    {
+                        "selected": false,
+                        "text": "15m",
+                        "value": "15m"
+                    },
+                    {
+                        "selected": false,
+                        "text": "30m",
+                        "value": "30m"
+                    },
+                    {
+                        "selected": false,
+                        "text": "1h",
+                        "value": "1h"
+                    },
+                    {
+                        "selected": false,
+                        "text": "6h",
+                        "value": "6h"
+                    },
+                    {
+                        "selected": false,
+                        "text": "1d",
+                        "value": "1d"
+                    }
+                ],
+                "query": "15s,30s,1m,5m,15m,30m,1h,6h,1d",
+                "type": "interval"
             }
         ]
     },

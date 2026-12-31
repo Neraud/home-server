@@ -3,17 +3,14 @@ watchers:
     type: docker_registry
     repo: registry-1.docker.io
     image: library/python
-    tag: 3.15.2-slim-trixie
+    tag: 3.15.3-slim-trixie
     includes:
       - ^[0-9]+\.[0-9]+\.[0-9]+-slim-trixie
     excludes:
       - ^2\.
       - ^3\.[0-9]\.
       - ^3\.1[0-4]\.
-      - ^3\.15\.[0-1]-
-  #- type: pypi
-  #  package: sickchill
-  #  version: 2024.3.1
-  - type: github_release
-    repo: SickChill/sickchill
-    release: 2026.11.23
+      - ^3\.15\.[0-2]-
+  - type: pypi
+    package: sickchill
+    version: 2026.12.12

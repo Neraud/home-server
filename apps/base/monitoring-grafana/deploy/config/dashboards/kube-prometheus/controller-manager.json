@@ -32,11 +32,11 @@
                 "y": 0
             },
             "id": 1,
-            "interval": "1m",
+            "interval": "$interval",
             "options": {
                 "colorMode": "none"
             },
-            "pluginVersion": "v11.4.0",
+            "pluginVersion": "v13.0.0",
             "targets": [
                 {
                     "datasource": {
@@ -72,7 +72,7 @@
                 "y": 0
             },
             "id": 2,
-            "interval": "1m",
+            "interval": "$interval",
             "options": {
                 "legend": {
                     "asTable": true,
@@ -87,7 +87,7 @@
                     "mode": "single"
                 }
             },
-            "pluginVersion": "v11.4.0",
+            "pluginVersion": "v13.0.0",
             "targets": [
                 {
                     "datasource": {
@@ -123,7 +123,7 @@
                 "y": 7
             },
             "id": 3,
-            "interval": "1m",
+            "interval": "$interval",
             "options": {
                 "legend": {
                     "asTable": true,
@@ -138,7 +138,7 @@
                     "mode": "single"
                 }
             },
-            "pluginVersion": "v11.4.0",
+            "pluginVersion": "v13.0.0",
             "targets": [
                 {
                     "datasource": {
@@ -174,7 +174,7 @@
                 "y": 14
             },
             "id": 4,
-            "interval": "1m",
+            "interval": "$interval",
             "options": {
                 "legend": {
                     "asTable": true,
@@ -189,7 +189,7 @@
                     "mode": "single"
                 }
             },
-            "pluginVersion": "v11.4.0",
+            "pluginVersion": "v13.0.0",
             "targets": [
                 {
                     "datasource": {
@@ -225,7 +225,7 @@
                 "y": 21
             },
             "id": 5,
-            "interval": "1m",
+            "interval": "$interval",
             "options": {
                 "legend": {
                     "asTable": true,
@@ -240,7 +240,7 @@
                     "mode": "single"
                 }
             },
-            "pluginVersion": "v11.4.0",
+            "pluginVersion": "v13.0.0",
             "targets": [
                 {
                     "datasource": {
@@ -300,7 +300,7 @@
                 "y": 21
             },
             "id": 6,
-            "interval": "1m",
+            "interval": "$interval",
             "options": {
                 "legend": {
                     "asTable": true,
@@ -315,7 +315,7 @@
                     "mode": "single"
                 }
             },
-            "pluginVersion": "v11.4.0",
+            "pluginVersion": "v13.0.0",
             "targets": [
                 {
                     "datasource": {
@@ -351,7 +351,7 @@
                 "y": 28
             },
             "id": 7,
-            "interval": "1m",
+            "interval": "$interval",
             "options": {
                 "legend": {
                     "asTable": true,
@@ -366,7 +366,7 @@
                     "mode": "single"
                 }
             },
-            "pluginVersion": "v11.4.0",
+            "pluginVersion": "v13.0.0",
             "targets": [
                 {
                     "datasource": {
@@ -402,7 +402,7 @@
                 "y": 35
             },
             "id": 8,
-            "interval": "1m",
+            "interval": "$interval",
             "options": {
                 "legend": {
                     "asTable": true,
@@ -417,7 +417,7 @@
                     "mode": "single"
                 }
             },
-            "pluginVersion": "v11.4.0",
+            "pluginVersion": "v13.0.0",
             "targets": [
                 {
                     "datasource": {
@@ -453,7 +453,7 @@
                 "y": 35
             },
             "id": 9,
-            "interval": "1m",
+            "interval": "$interval",
             "options": {
                 "legend": {
                     "asTable": true,
@@ -468,7 +468,7 @@
                     "mode": "single"
                 }
             },
-            "pluginVersion": "v11.4.0",
+            "pluginVersion": "v13.0.0",
             "targets": [
                 {
                     "datasource": {
@@ -504,7 +504,7 @@
                 "y": 35
             },
             "id": 10,
-            "interval": "1m",
+            "interval": "$interval",
             "options": {
                 "legend": {
                     "asTable": true,
@@ -519,7 +519,7 @@
                     "mode": "single"
                 }
             },
-            "pluginVersion": "v11.4.0",
+            "pluginVersion": "v13.0.0",
             "targets": [
                 {
                     "datasource": {
@@ -581,6 +581,72 @@
                 "refresh": 2,
                 "sort": 1,
                 "type": "query"
+            },
+            {
+                "auto": true,
+                "auto_count": 300,
+                "auto_min": "15s",
+                "current": {
+                    "selected": false,
+                    "text": "auto",
+                    "value": "$__auto_interval_interval"
+                },
+                "label": "interval",
+                "name": "interval",
+                "options": [
+                    {
+                        "selected": true,
+                        "text": "auto",
+                        "value": "$__auto_interval_interval"
+                    },
+                    {
+                        "selected": false,
+                        "text": "15s",
+                        "value": "15s"
+                    },
+                    {
+                        "selected": false,
+                        "text": "30s",
+                        "value": "30s"
+                    },
+                    {
+                        "selected": false,
+                        "text": "1m",
+                        "value": "1m"
+                    },
+                    {
+                        "selected": false,
+                        "text": "5m",
+                        "value": "5m"
+                    },
+                    {
+                        "selected": false,
+                        "text": "15m",
+                        "value": "15m"
+                    },
+                    {
+                        "selected": false,
+                        "text": "30m",
+                        "value": "30m"
+                    },
+                    {
+                        "selected": false,
+                        "text": "1h",
+                        "value": "1h"
+                    },
+                    {
+                        "selected": false,
+                        "text": "6h",
+                        "value": "6h"
+                    },
+                    {
+                        "selected": false,
+                        "text": "1d",
+                        "value": "1d"
+                    }
+                ],
+                "query": "15s,30s,1m,5m,15m,30m,1h,6h,1d",
+                "type": "interval"
             }
         ]
     },

@@ -1,1 +1,1 @@
-FROM docker.io/gitea/gitea:28.4.0-rootless
+FROM docker.io/gitea/gitea:29.0.0-rootless

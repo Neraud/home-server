@@ -1,4 +1,4 @@
-FROM docker.io/library/python:3.15.2-slim-trixie
+FROM docker.io/library/python:3.15.3-slim-trixie
 
 RUN echo "Creating sickchill user" && \
     groupadd --gid 1000 sickchill && \
@@ -17,11 +17,7 @@ USER sickchill
 
 RUN echo "Install sickchill" && \
     python3 -m venv /app/sickchill && \
-    /app/sickchill/bin/pip3 install git+https://github.com/SickChill/SickChill.git@2026.11.23
-#    /app/sickchill/bin/pip3 install sickchill==2024.3.1
-
-# Make sure cache is linked to the data dir : See https://github.com/SickChill/SickChill/issues/6010
-#RUN ln -s /data/cache /app/sickchill/lib/python3.9/site-packages/sickchill/gui/slick/cache
+    /app/sickchill/bin/pip3 install sickchill==2026.12.12
 
 ADD --chown=sickchill:sickchill inject_conf.py /app/inject_conf.py
 ADD --chown=sickchill:sickchill entrypoint.sh /app/entrypoint.sh

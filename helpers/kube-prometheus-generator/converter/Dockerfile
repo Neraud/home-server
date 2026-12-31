@@ -1,4 +1,4 @@
-FROM python:3.13.2-bookworm
+FROM python:3.15.3-slim-trixie
 
 COPY --chmod=0755 entrypoint.sh /entrypoint.sh
 COPY extract_dashboards.py extract_rules.py requirements.txt /app

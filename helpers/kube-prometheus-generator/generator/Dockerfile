@@ -1,4 +1,4 @@
-FROM docker.io/library/golang:1.19.2-alpine3.16
+FROM docker.io/library/golang:1.27.5-alpine3.25
 
 RUN apk add --no-cache git
 

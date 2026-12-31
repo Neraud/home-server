@@ -1,1 +1,1 @@
-FROM quay.io/prometheus/alertmanager:v0.33.0
+FROM quay.io/prometheus/alertmanager:v0.35.1

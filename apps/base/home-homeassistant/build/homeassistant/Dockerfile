@@ -1,4 +1,4 @@
-FROM ghcr.io/home-assistant/home-assistant:2026.11.3
+FROM ghcr.io/home-assistant/home-assistant:2026.12.4
 
 ADD entrypoint.sh /opt/entrypoint.sh
 

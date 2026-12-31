@@ -24,7 +24,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: nut-exporter
-        image: "registry.lan/nut_exporter:3.2.5"
+        image: "registry.lan/nut_exporter:3.3.0"
         imagePullPolicy: IfNotPresent
         envFrom:
           - configMapRef:

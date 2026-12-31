@@ -1,0 +1,10 @@
+watchers:
+  - type: docker_registry
+    repo: ghcr.io
+    image: druggeri/nut_exporter
+    tag: 3.3.0
+    includes:
+      - "^[0-9]+\\.[0-9]+\\.[0-9]$"
+    excludes:
+      - "^[0-2]\\..*"
+      - "^3\\.[0-2]\\..*"

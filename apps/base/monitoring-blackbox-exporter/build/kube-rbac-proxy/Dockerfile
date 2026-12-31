@@ -1,1 +1,1 @@
-FROM quay.io/brancz/kube-rbac-proxy:v0.22.0
+FROM quay.io/brancz/kube-rbac-proxy:v0.23.1

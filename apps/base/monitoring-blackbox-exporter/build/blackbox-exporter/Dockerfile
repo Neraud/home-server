@@ -1,1 +1,1 @@
-FROM quay.io/prometheus/blackbox-exporter:v0.28.0
+FROM quay.io/prometheus/blackbox-exporter:v0.30.0
