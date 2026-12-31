@@ -1,1 +1,1 @@
-FROM docker.io/syncthing/discosrv:2.1.7
+FROM docker.io/syncthing/discosrv:2.2.0
