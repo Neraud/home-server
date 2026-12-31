@@ -18,7 +18,7 @@ spec:
     spec:
       automountServiceAccountToken: false
       containers:
-      - image: "registry.lan/grafana:13.0.3"
+      - image: "registry.lan/grafana:13.4.0"
         name: grafana
         envFrom:
         - configMapRef:
@@ -35,10 +35,10 @@ spec:
         resources:
           limits:
             cpu: 250m
-            memory: 192Mi
+            memory: 512Mi
           requests:
             cpu: 50m
-            memory: 128Mi
+            memory: 200Mi
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:

@@ -1,1 +1,1 @@
-FROM quay.io/prometheus/prometheus:v3.12.0
+FROM quay.io/prometheus/prometheus:v3.17.0
