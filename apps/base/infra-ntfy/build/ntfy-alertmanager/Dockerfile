@@ -1,1 +1,1 @@
-FROM docker.io/xenrox/ntfy-alertmanager:1.0.1
+FROM docker.io/xenrox/ntfy-alertmanager:1.0.2

@@ -1,1 +1,1 @@
-FROM docker.io/binwiederhier/ntfy:v2.38.3-amd64
+FROM docker.io/binwiederhier/ntfy:v2.41.0-amd64
