@@ -1,1 +1,1 @@
-FROM ghcr.io/druggeri/nut_exporter:3.2.5
+FROM ghcr.io/druggeri/nut_exporter:3.3.0
